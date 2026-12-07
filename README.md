@@ -4,20 +4,27 @@
 
 صورت پروژه: [`os_project.pdf`](os_project.pdf)
 
-این مخزن عمومی (public) است: همه بدون دسترسی می‌توانند ببینند و clone کنند، و branchها و PRهای همه برای همه قابل دیدن است.
-
 ## دریافت و تحویل
 
-1. برای push کردن باید collaborator باشید: نام کاربری GitHub خودتان را برایم بفرستید تا اضافه‌تان کنم، بعد دعوت‌نامه را قبول کنید. از Fork استفاده نکنید.
-2. مخزن را clone کنید و از `main` یک branch با شماره‌ی دانشجویی خود بسازید:
+مخزن را fork می‌کنید، در branch خودتان کار می‌کنید و آخر کار Pull Request می‌زنید. دسترسی خاصی از من لازم ندارید.
+
+1. بالای همین صفحه **Fork** را بزنید تا یک کپی روی حساب خودتان ساخته شود.
+2. fork خودتان را clone کنید و یک branch به اسم شماره‌ی دانشجویی‌تان بسازید:
 
    ```sh
-   git clone https://github.com/soroushdeimi/os-minirun.git
+   git clone https://github.com/<YOUR-USERNAME>/os-minirun.git
    cd os-minirun
    git switch -c <STUDENT-ID>
    git push -u origin <STUDENT-ID>
    ```
 
-3. همه‌ی کار را در همین branch با commitهای منظم push کنید. `main` محافظت‌شده است. به branch دیگران دست نزنید.
-4. برای تحویل از branch خود یک Pull Request به `main` با عنوان `<STUDENT-ID> - <NAME>` باز کنید و آن را merge نکنید. همان‌جا بررسی می‌کنم و آخرین commit قبل از مهلت ملاک است.
-5. اگر صورت پروژه عوض شد: `git fetch origin && git merge origin/main`
+3. کد، تست‌ها، README و گزارش همه در همین branch می‌روند. مرتب commit و push کنید.
+4. **تحویل:** از branch خودتان در fork یک Pull Request به branch `main` مخزن `soroushdeimi/os-minirun` باز کنید، با عنوان `<STUDENT-ID> - <NAME>`. PR مرج نمی‌شود؛ همان‌جا کارتان را می‌بینم و بررسی می‌کنم. آخرین commit قبل از مهلت ملاک است.
+5. اگر صورت پروژه عوض شد (خط اول فقط بار اول):
+
+   ```sh
+   git remote add upstream https://github.com/soroushdeimi/os-minirun.git
+   git fetch upstream && git merge upstream/main
+   ```
+
+توجه: fork یک مخزن عمومی خودش هم عمومی است، پس کد و PR شما برای بقیه قابل دیدن است. کپی کردن کد دیگران یعنی صفر برای همان بخش.
